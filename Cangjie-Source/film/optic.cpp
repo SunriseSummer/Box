@@ -55,7 +55,14 @@ struct Render {
             col=V{7,11,20}+V{13,20,30}*(soft*soft+.13f*p.y)+V{85,118,162}*(.62f*fres+side+.12f*band)+V{200,227,254}*(.70f*hot+.62f*stripe+.91f*sheen);
             col=col*ao;
         }
-        col=col+V{206,236,255}*(.38f*pow4(sat(1-fabsf(p.x-.38f*p.y-shine)*.88f)));
+        // Keep the sweep from clipping green into cyan or violet into white.
+        // Only the moving reflection is attenuated, never the enamel base.
+        float sweep=.38f*pow4(sat(1-fabsf(p.x-.38f*p.y-shine)*.88f));
+        if(id==4 || id==5){
+            const float headroom=sat((255.f-max(col.y,col.z))/96.f);
+            sweep*=.045f+.955f*headroom;
+        }
+        col=col+V{206,236,255}*sweep;
         float z=1.f/(dist-p.z);
         return {cx+p.x*focal*z,cy-p.y*focal*z,z,col};
     }

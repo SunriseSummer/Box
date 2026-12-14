@@ -2,4 +2,4 @@ PASS  11520 frames, 1920x1080, 24 fps, 480 seconds, stereo audio, 12 chapters.
 Subtitles: 125 cues, all timings and texts checked.
 QR check at 07:49.25: https://cangjie-lang.cn/download/1.0.6
 Integrated loudness after AAC: -15.3 LUFS. True peak: -1.3 dBTP.
-MP4 SHA-256: 7904bfae8b36b5f8cbef4fd9f79c5f609f6a9cd1ebf40bc69ac867f4a7598bc3
+MP4 SHA-256: 77449e4ddd6c175005285fa5d87141c1ccbb52119bd57f744d89e86dd5a0eb6a

@@ -1,14 +1,16 @@
-"""Render the 16:9 campaign key art from the exact same geometry as the film."""
-from visual import *
+"""Extract the closing shot directly from the final H.264 stream, without redrawing it."""
+from pathlib import Path
+import subprocess as sp
+import sys
 from PIL import Image
-import visual as stage
-stage.background(1,3.5)
-ribbon(3.7,920,522,.44);orbit(1382,526,391,1,.9)
-cube(1382,512,144,2.7,'FFRR',.31,-.63,.46,-.126,.095,10)
-brandmark(148,149,1.02)
-txt('CANGJIE   /   1.0.6',201,164,38,accent,'m')
-txt('方寸之间',110,499,202,ink,'s')
-txt('用仓颉解开魔方的循环之谜',127,651,61,ink,'b')
-line(133,764,258,764,accent,.92,5)
-txt('从变量、函数到并发计算',131,869,43,sub,'r')
-Image.frombytes('RGB',(1920,1080),rgb,'raw','BGRX').save(base/'build/cover.jpg',quality=97,subsampling=0)
+base=Path(__file__).resolve().parents[1]
+movie=Path(sys.argv[1]) if len(sys.argv)>1 else base/'build/Cangjie-1.0.6.mp4'
+out=base/'build/cover.jpg'
+out.parent.mkdir(parents=True,exist_ok=True)
+# 24 fps. Start at 07:55 and select offset 58, i.e. 07:57 + 10 frames.
+rgb=sp.check_output(['ffmpeg','-v','error','-ss','475','-i',str(movie),
+    '-map','0:v:0','-vf',r'select=eq(n\,58)','-frames:v','1','-pix_fmt','rgb24',
+    '-f','rawvideo','-'])
+assert len(rgb)==1920*1080*3
+Image.frombytes('RGB',(1920,1080),rgb).save(out,quality=98,subsampling=0)
+print(out)

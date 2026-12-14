@@ -1,8 +1,8 @@
 # 方寸之间 · 用仓颉解开魔方的循环之谜
 
-[![仓颉 1.0.6 教学短片](Cangjie-Source/edit/cover.jpg)](https://github.com/SunriseSummer/Box/raw/refs/heads/cangjie-1.0.6-teaching-v2/Cangjie-1.0.6.mp4)
+[![仓颉 1.0.6 教学短片](Cangjie-Source/edit/cover.jpg)](https://github.com/SunriseSummer/Box/raw/refs/heads/cangjie-1.0.6-cube-v3/Cangjie-1.0.6.mp4)
 
-**[下载 8 分钟成片](https://github.com/SunriseSummer/Box/raw/refs/heads/cangjie-1.0.6-teaching-v2/Cangjie-1.0.6.mp4)** · [完整制作工程](Cangjie-Source) · [仓颉示例](Cangjie-Source/examples) · [按时间查找知识点](Cangjie-Source/教学与验证.md) · [字幕、封面与音频分轨](Cangjie-Source/edit)
+**[下载 8 分钟成片](https://github.com/SunriseSummer/Box/raw/refs/heads/cangjie-1.0.6-cube-v3/Cangjie-1.0.6.mp4)** · [完整制作工程](Cangjie-Source) · [仓颉示例](Cangjie-Source/examples) · [按时间查找知识点](Cangjie-Source/教学与验证.md) · [字幕、封面与音频分轨](Cangjie-Source/edit)
 
 正面转两次，右面转两次。重复这四步，手里的魔方什么时候会第一次复原？再把每一轮的动作减半，看看结果是否和你的直觉一样。
 

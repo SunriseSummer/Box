@@ -1,0 +1,33 @@
+Reference trace: 250 states.
+3D scene indices / cube instances per frame summed: {0: 360, 1: 360, 2: 237, 11: 360, 19: 360, 20: 360, 22: 360, 23: 441, 24: 360, 25: 360, 27: 408, 28: 672, 30: 153, 31: 360}
+14 shots, 4541 frames, 5151 cube poses, 878 mid-turn poses, 66 quarter turns.
+278154 sticker poses checked. Max coordinate / normal error 4.16e-07.
+Clear centre samples: 118474 in 4339 frames.
+  scene 00:  8459 samples,   0 colour mismatches
+  scene 01:  6439 samples,   0 colour mismatches
+  scene 02:  4683 samples,   0 colour mismatches
+  scene 11:  7927 samples,   0 colour mismatches
+  scene 19:  8902 samples,   0 colour mismatches
+  scene 20:  8523 samples,   0 colour mismatches
+  scene 22:  8763 samples,   0 colour mismatches
+  scene 23: 11068 samples,   0 colour mismatches
+  scene 24:  8952 samples,   0 colour mismatches
+  scene 25:  8793 samples,   0 colour mismatches
+  scene 27:  9692 samples,   0 colour mismatches
+  scene 28: 16654 samples,   0 colour mismatches
+  scene 30:  3508 samples,   0 colour mismatches
+  scene 31:  6111 samples,   0 colour mismatches
+cyan: hue 179.0..191.1 deg, min channel separation 115
+green: hue 158.8..171.1 deg, min channel separation 128
+violet: hue 242.8..260.5 deg, min channel separation 71
+Total colour mismatches: 0
+
+Baseline comparison (teaching-v2 at 41c7e148):
+The geometry check also passed on the earlier version. The same centre
+colour check flagged 14 samples during the moving reflection: 3 in shot 19,
+11 in shot 30. Highlights made purple look white and green look cyan.
+The same sampling rules were used for both movies.
+Only shots 01, 19, 30 and 31 have changed video packets.
+All 11,520 frame presentation times, all 12 chapters, all 22,501 AAC
+packets and their timestamps match the previous cut.
+Attached JPEG matches edit/cover.jpg and the 07:57.417 frame export.
