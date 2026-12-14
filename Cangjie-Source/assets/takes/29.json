@@ -1,0 +1,197 @@
+{
+ "voice": "zh-CN-YunyangNeural",
+ "rate": 0,
+ "sha256": "dc58e5c2ee342436cda0d7de91511018470cdf319f490b98d9dde79e2d926bf0",
+ "words": [
+  {
+   "text": "线程",
+   "offset": 1000000,
+   "duration": 4000000
+  },
+  {
+   "text": "启动",
+   "offset": 5125000,
+   "duration": 2500000
+  },
+  {
+   "text": "后",
+   "offset": 7625000,
+   "duration": 2375000
+  },
+  {
+   "text": "先",
+   "offset": 11250000,
+   "duration": 2125000
+  },
+  {
+   "text": "拿到",
+   "offset": 13375000,
+   "duration": 3250000
+  },
+  {
+   "text": "的",
+   "offset": 16625000,
+   "duration": 1750000
+  },
+  {
+   "text": "是",
+   "offset": 19125000,
+   "duration": 2000000
+  },
+  {
+   "text": "一个",
+   "offset": 21125000,
+   "duration": 3000000
+  },
+  {
+   "text": "代表",
+   "offset": 24375000,
+   "duration": 4125000
+  },
+  {
+   "text": "未来",
+   "offset": 28750000,
+   "duration": 3000000
+  },
+  {
+   "text": "结果",
+   "offset": 31875000,
+   "duration": 3125000
+  },
+  {
+   "text": "的",
+   "offset": 35000000,
+   "duration": 750000
+  },
+  {
+   "text": "对象",
+   "offset": 35875000,
+   "duration": 4125000
+  },
+  {
+   "text": "需要",
+   "offset": 45750000,
+   "duration": 3375000
+  },
+  {
+   "text": "答案",
+   "offset": 49250000,
+   "duration": 2375000
+  },
+  {
+   "text": "时",
+   "offset": 51625000,
+   "duration": 3250000
+  },
+  {
+   "text": "调用",
+   "offset": 56375000,
+   "duration": 3500000
+  },
+  {
+   "text": "get",
+   "offset": 59875000,
+   "duration": 3875000
+  },
+  {
+   "text": "如果",
+   "offset": 69250000,
+   "duration": 3750000
+  },
+  {
+   "text": "还",
+   "offset": 73250000,
+   "duration": 1125000
+  },
+  {
+   "text": "没",
+   "offset": 74375000,
+   "duration": 1375000
+  },
+  {
+   "text": "算",
+   "offset": 75875000,
+   "duration": 2000000
+  },
+  {
+   "text": "完",
+   "offset": 77875000,
+   "duration": 2750000
+  },
+  {
+   "text": "它",
+   "offset": 81625000,
+   "duration": 1625000
+  },
+  {
+   "text": "就",
+   "offset": 83375000,
+   "duration": 1250000
+  },
+  {
+   "text": "等",
+   "offset": 84625000,
+   "duration": 1625000
+  },
+  {
+   "text": "一等",
+   "offset": 86375000,
+   "duration": 4125000
+  },
+  {
+   "text": "先",
+   "offset": 96250000,
+   "duration": 2375000
+  },
+  {
+   "text": "取",
+   "offset": 98625000,
+   "duration": 1875000
+  },
+  {
+   "text": "第一组",
+   "offset": 100750000,
+   "duration": 5250000
+  },
+  {
+   "text": "再",
+   "offset": 107000000,
+   "duration": 1875000
+  },
+  {
+   "text": "取",
+   "offset": 108875000,
+   "duration": 1875000
+  },
+  {
+   "text": "第二组",
+   "offset": 111000000,
+   "duration": 5500000
+  },
+  {
+   "text": "输出",
+   "offset": 117625000,
+   "duration": 4000000
+  },
+  {
+   "text": "顺序",
+   "offset": 121750000,
+   "duration": 4750000
+  },
+  {
+   "text": "就",
+   "offset": 126750000,
+   "duration": 1875000
+  },
+  {
+   "text": "固定",
+   "offset": 128750000,
+   "duration": 3250000
+  },
+  {
+   "text": "了",
+   "offset": 132000000,
+   "duration": 1250000
+  }
+ ]
+}

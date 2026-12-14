@@ -1,0 +1,172 @@
+{
+ "voice": "zh-CN-YunyangNeural",
+ "rate": -8,
+ "sha256": "1e2d76f4bbb4da72c60589e644aea1b6727586a52cace1f842f6145ca24b32a2",
+ "words": [
+  {
+   "text": "这",
+   "offset": 1043330,
+   "duration": 2309580
+  },
+  {
+   "text": "道",
+   "offset": 3353330,
+   "duration": 1766250
+  },
+  {
+   "text": "题",
+   "offset": 5119580,
+   "duration": 3532500
+  },
+  {
+   "text": "交给",
+   "offset": 9603330,
+   "duration": 3940410
+  },
+  {
+   "text": "仓颉",
+   "offset": 13815410,
+   "duration": 4076250
+  },
+  {
+   "text": "来",
+   "offset": 18027080,
+   "duration": 1494580
+  },
+  {
+   "text": "算",
+   "offset": 19521660,
+   "duration": 2717500
+  },
+  {
+   "text": "先",
+   "offset": 28396660,
+   "duration": 2309580
+  },
+  {
+   "text": "用",
+   "offset": 30706660,
+   "duration": 1630410
+  },
+  {
+   "text": "两个",
+   "offset": 32608750,
+   "duration": 2717500
+  },
+  {
+   "text": "数字",
+   "offset": 35462080,
+   "duration": 4483750
+  },
+  {
+   "text": "记住",
+   "offset": 41712080,
+   "duration": 4212080
+  },
+  {
+   "text": "一",
+   "offset": 46059580,
+   "duration": 1358750
+  },
+  {
+   "text": "张贴",
+   "offset": 47418330,
+   "duration": 4891250
+  },
+  {
+   "text": "纸",
+   "offset": 52445830,
+   "duration": 2037910
+  },
+  {
+   "text": "的",
+   "offset": 54483750,
+   "duration": 951250
+  },
+  {
+   "text": "位置",
+   "offset": 55570830,
+   "duration": 3940410
+  },
+  {
+   "text": "再",
+   "offset": 65750000,
+   "duration": 2581660
+  },
+  {
+   "text": "把",
+   "offset": 68331660,
+   "duration": 2173750
+  },
+  {
+   "text": "转动",
+   "offset": 70777080,
+   "duration": 3804160
+  },
+  {
+   "text": "的",
+   "offset": 74581660,
+   "duration": 1494580
+  },
+  {
+   "text": "规律",
+   "offset": 76212080,
+   "duration": 3260830
+  },
+  {
+   "text": "写成",
+   "offset": 79472910,
+   "duration": 3532500
+  },
+  {
+   "text": "函数",
+   "offset": 83141250,
+   "duration": 4755410
+  },
+  {
+   "text": "最后",
+   "offset": 94157500,
+   "duration": 4619580
+  },
+  {
+   "text": "让",
+   "offset": 100135830,
+   "duration": 2445830
+  },
+  {
+   "text": "两",
+   "offset": 102717500,
+   "duration": 1630410
+  },
+  {
+   "text": "个",
+   "offset": 104347910,
+   "duration": 679160
+  },
+  {
+   "text": "线程",
+   "offset": 105162910,
+   "duration": 5706660
+  },
+  {
+   "text": "各",
+   "offset": 111684580,
+   "duration": 2445830
+  },
+  {
+   "text": "算",
+   "offset": 114130410,
+   "duration": 2037910
+  },
+  {
+   "text": "一种",
+   "offset": 116304160,
+   "duration": 2173750
+  },
+  {
+   "text": "转法",
+   "offset": 118614160,
+   "duration": 4755410
+  }
+ ]
+}

@@ -1,0 +1,187 @@
+{
+ "voice": "zh-CN-YunyangNeural",
+ "rate": 0,
+ "sha256": "9cfbaea3ed0ca23bb7484273cc0738bf093d57db9aa453e3dc6c72f400112c06",
+ "words": [
+  {
+   "text": "行号",
+   "offset": 1000000,
+   "duration": 3375000
+  },
+  {
+   "text": "和列号",
+   "offset": 4375000,
+   "duration": 5125000
+  },
+  {
+   "text": "都",
+   "offset": 10375000,
+   "duration": 1500000
+  },
+  {
+   "text": "从",
+   "offset": 11875000,
+   "duration": 1875000
+  },
+  {
+   "text": "零",
+   "offset": 13875000,
+   "duration": 1625000
+  },
+  {
+   "text": "开始",
+   "offset": 15500000,
+   "duration": 4750000
+  },
+  {
+   "text": "转过",
+   "offset": 25875000,
+   "duration": 3500000
+  },
+  {
+   "text": "以后",
+   "offset": 29500000,
+   "duration": 3500000
+  },
+  {
+   "text": "原来",
+   "offset": 34250000,
+   "duration": 3000000
+  },
+  {
+   "text": "的",
+   "offset": 37250000,
+   "duration": 750000
+  },
+  {
+   "text": "列号",
+   "offset": 38125000,
+   "duration": 4500000
+  },
+  {
+   "text": "变成",
+   "offset": 43500000,
+   "duration": 3125000
+  },
+  {
+   "text": "了",
+   "offset": 46625000,
+   "duration": 750000
+  },
+  {
+   "text": "新",
+   "offset": 47625000,
+   "duration": 2250000
+  },
+  {
+   "text": "的",
+   "offset": 49875000,
+   "duration": 625000
+  },
+  {
+   "text": "行号",
+   "offset": 50625000,
+   "duration": 4000000
+  },
+  {
+   "text": "再",
+   "offset": 60375000,
+   "duration": 2250000
+  },
+  {
+   "text": "用",
+   "offset": 62625000,
+   "duration": 1250000
+  },
+  {
+   "text": "二",
+   "offset": 64000000,
+   "duration": 1875000
+  },
+  {
+   "text": "减去",
+   "offset": 65875000,
+   "duration": 3625000
+  },
+  {
+   "text": "原来",
+   "offset": 69750000,
+   "duration": 3125000
+  },
+  {
+   "text": "的",
+   "offset": 72875000,
+   "duration": 625000
+  },
+  {
+   "text": "行号",
+   "offset": 73625000,
+   "duration": 4125000
+  },
+  {
+   "text": "就",
+   "offset": 79000000,
+   "duration": 2000000
+  },
+  {
+   "text": "得到",
+   "offset": 81125000,
+   "duration": 3000000
+  },
+  {
+   "text": "新",
+   "offset": 84375000,
+   "duration": 2375000
+  },
+  {
+   "text": "的",
+   "offset": 86750000,
+   "duration": 875000
+  },
+  {
+   "text": "列号",
+   "offset": 87750000,
+   "duration": 3375000
+  },
+  {
+   "text": "四号",
+   "offset": 96875000,
+   "duration": 4375000
+  },
+  {
+   "text": "贴纸",
+   "offset": 101375000,
+   "duration": 2625000
+  },
+  {
+   "text": "的",
+   "offset": 104000000,
+   "duration": 1000000
+  },
+  {
+   "text": "新",
+   "offset": 105250000,
+   "duration": 2000000
+  },
+  {
+   "text": "坐标",
+   "offset": 107250000,
+   "duration": 4625000
+  },
+  {
+   "text": "就",
+   "offset": 113000000,
+   "duration": 1875000
+  },
+  {
+   "text": "是",
+   "offset": 114875000,
+   "duration": 1500000
+  },
+  {
+   "text": "零和一",
+   "offset": 116625000,
+   "duration": 5125000
+  }
+ ]
+}

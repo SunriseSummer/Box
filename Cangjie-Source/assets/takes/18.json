@@ -1,0 +1,142 @@
+{
+ "voice": "zh-CN-YunyangNeural",
+ "rate": -8,
+ "sha256": "5c927465721aae81dbf4bb9a8cc8a65d3f456e32666952b044b9c8e5c9c4aa4e",
+ "words": [
+  {
+   "text": "我们",
+   "offset": 1043330,
+   "duration": 2581660
+  },
+  {
+   "text": "给",
+   "offset": 3760830,
+   "duration": 2309580
+  },
+  {
+   "text": "动作",
+   "offset": 6342500,
+   "duration": 2989160
+  },
+  {
+   "text": "类型",
+   "offset": 9467500,
+   "duration": 4755410
+  },
+  {
+   "text": "重载",
+   "offset": 14494580,
+   "duration": 4347910
+  },
+  {
+   "text": "乘号",
+   "offset": 18978330,
+   "duration": 4619580
+  },
+  {
+   "text": "左边",
+   "offset": 29891250,
+   "duration": 5027080
+  },
+  {
+   "text": "是",
+   "offset": 35190410,
+   "duration": 2173750
+  },
+  {
+   "text": "当前",
+   "offset": 37500000,
+   "duration": 3804160
+  },
+  {
+   "text": "对象",
+   "offset": 41440410,
+   "duration": 4483750
+  },
+  {
+   "text": "右边",
+   "offset": 47826250,
+   "duration": 3940000
+  },
+  {
+   "text": "的",
+   "offset": 51766250,
+   "duration": 815410
+  },
+  {
+   "text": "动作",
+   "offset": 52717500,
+   "duration": 4347910
+  },
+  {
+   "text": "作为",
+   "offset": 57880410,
+   "duration": 3125000
+  },
+  {
+   "text": "参数",
+   "offset": 61141250,
+   "duration": 5027080
+  },
+  {
+   "text": "传",
+   "offset": 66440410,
+   "duration": 2309580
+  },
+  {
+   "text": "进来",
+   "offset": 68750000,
+   "duration": 3940410
+  },
+  {
+   "text": "函数",
+   "offset": 78804160,
+   "duration": 5027080
+  },
+  {
+   "text": "把",
+   "offset": 84103330,
+   "duration": 1494580
+  },
+  {
+   "text": "两步",
+   "offset": 85733750,
+   "duration": 4347910
+  },
+  {
+   "text": "按",
+   "offset": 90353330,
+   "duration": 2037910
+  },
+  {
+   "text": "顺序",
+   "offset": 92527080,
+   "duration": 3940410
+  },
+  {
+   "text": "组合",
+   "offset": 96603330,
+   "duration": 4755410
+  },
+  {
+   "text": "再",
+   "offset": 102853330,
+   "duration": 2173750
+  },
+  {
+   "text": "把",
+   "offset": 105027080,
+   "duration": 1630410
+  },
+  {
+   "text": "结果",
+   "offset": 106793330,
+   "duration": 3668330
+  },
+  {
+   "text": "返回",
+   "offset": 110597910,
+   "duration": 5162910
+  }
+ ]
+}

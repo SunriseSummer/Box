@@ -1,0 +1,172 @@
+{
+ "voice": "zh-CN-YunyangNeural",
+ "rate": 0,
+ "sha256": "0dd2ec59c36c45819f939d00d1b91e97f0460b00ed74d2c0bd827d446484afb8",
+ "words": [
+  {
+   "text": "二和三",
+   "offset": 1000000,
+   "duration": 5125000
+  },
+  {
+   "text": "的",
+   "offset": 6125000,
+   "duration": 1375000
+  },
+  {
+   "text": "最小",
+   "offset": 7750000,
+   "duration": 3500000
+  },
+  {
+   "text": "公倍数",
+   "offset": 11375000,
+   "duration": 5250000
+  },
+  {
+   "text": "是",
+   "offset": 17500000,
+   "duration": 1875000
+  },
+  {
+   "text": "六",
+   "offset": 19375000,
+   "duration": 3125000
+  },
+  {
+   "text": "所以",
+   "offset": 25000000,
+   "duration": 3625000
+  },
+  {
+   "text": "第六",
+   "offset": 28875000,
+   "duration": 2625000
+  },
+  {
+   "text": "轮",
+   "offset": 31500000,
+   "duration": 2500000
+  },
+  {
+   "text": "大家",
+   "offset": 35375000,
+   "duration": 4000000
+  },
+  {
+   "text": "第一",
+   "offset": 39500000,
+   "duration": 2625000
+  },
+  {
+   "text": "次",
+   "offset": 42125000,
+   "duration": 2375000
+  },
+  {
+   "text": "同时",
+   "offset": 44750000,
+   "duration": 4125000
+  },
+  {
+   "text": "归位",
+   "offset": 49000000,
+   "duration": 3750000
+  },
+  {
+   "text": "如果",
+   "offset": 58375000,
+   "duration": 3625000
+  },
+  {
+   "text": "把",
+   "offset": 62125000,
+   "duration": 1625000
+  },
+  {
+   "text": "动作",
+   "offset": 63875000,
+   "duration": 2500000
+  },
+  {
+   "text": "减半",
+   "offset": 66500000,
+   "duration": 4500000
+  },
+  {
+   "text": "正面",
+   "offset": 72750000,
+   "duration": 4500000
+  },
+  {
+   "text": "和",
+   "offset": 77375000,
+   "duration": 1750000
+  },
+  {
+   "text": "右面",
+   "offset": 79250000,
+   "duration": 3500000
+  },
+  {
+   "text": "各",
+   "offset": 83000000,
+   "duration": 1875000
+  },
+  {
+   "text": "转",
+   "offset": 84875000,
+   "duration": 2000000
+  },
+  {
+   "text": "一次",
+   "offset": 86875000,
+   "duration": 3500000
+  },
+  {
+   "text": "会",
+   "offset": 91875000,
+   "duration": 2375000
+  },
+  {
+   "text": "不会",
+   "offset": 94250000,
+   "duration": 2625000
+  },
+  {
+   "text": "更",
+   "offset": 97000000,
+   "duration": 1750000
+  },
+  {
+   "text": "快",
+   "offset": 98750000,
+   "duration": 3125000
+  },
+  {
+   "text": "再",
+   "offset": 107500000,
+   "duration": 2375000
+  },
+  {
+   "text": "做",
+   "offset": 109875000,
+   "duration": 1625000
+  },
+  {
+   "text": "一",
+   "offset": 111625000,
+   "duration": 1250000
+  },
+  {
+   "text": "组",
+   "offset": 112875000,
+   "duration": 1375000
+  },
+  {
+   "text": "实验",
+   "offset": 114375000,
+   "duration": 4375000
+  }
+ ]
+}

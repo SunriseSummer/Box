@@ -1,0 +1,192 @@
+{
+ "voice": "zh-CN-YunyangNeural",
+ "rate": 0,
+ "sha256": "ef1aac9097163a64795664de6a5a478c1b41d3f4174455d6bd9d65352fc1049e",
+ "words": [
+  {
+   "text": "这里有个",
+   "offset": 1000000,
+   "duration": 6125000
+  },
+  {
+   "text": "细节",
+   "offset": 7250000,
+   "duration": 4875000
+  },
+  {
+   "text": "魔方",
+   "offset": 17875000,
+   "duration": 4625000
+  },
+  {
+   "text": "是",
+   "offset": 22750000,
+   "duration": 1500000
+  },
+  {
+   "text": "用类",
+   "offset": 24375000,
+   "duration": 3250000
+  },
+  {
+   "text": "定义",
+   "offset": 27750000,
+   "duration": 3250000
+  },
+  {
+   "text": "的",
+   "offset": 31000000,
+   "duration": 1625000
+  },
+  {
+   "text": "把",
+   "offset": 38250000,
+   "duration": 1875000
+  },
+  {
+   "text": "它",
+   "offset": 40125000,
+   "duration": 1375000
+  },
+  {
+   "text": "赋",
+   "offset": 41625000,
+   "duration": 1750000
+  },
+  {
+   "text": "给",
+   "offset": 43375000,
+   "duration": 1875000
+  },
+  {
+   "text": "另",
+   "offset": 45500000,
+   "duration": 1750000
+  },
+  {
+   "text": "一个",
+   "offset": 47250000,
+   "duration": 1750000
+  },
+  {
+   "text": "变量",
+   "offset": 49125000,
+   "duration": 4000000
+  },
+  {
+   "text": "两个",
+   "offset": 55250000,
+   "duration": 3375000
+  },
+  {
+   "text": "变量",
+   "offset": 58750000,
+   "duration": 3375000
+  },
+  {
+   "text": "指向",
+   "offset": 62375000,
+   "duration": 3875000
+  },
+  {
+   "text": "同",
+   "offset": 66500000,
+   "duration": 2625000
+  },
+  {
+   "text": "一个",
+   "offset": 69125000,
+   "duration": 1875000
+  },
+  {
+   "text": "魔方",
+   "offset": 71125000,
+   "duration": 3750000
+  },
+  {
+   "text": "从",
+   "offset": 80500000,
+   "duration": 2500000
+  },
+  {
+   "text": "这边",
+   "offset": 83000000,
+   "duration": 2875000
+  },
+  {
+   "text": "转",
+   "offset": 86000000,
+   "duration": 2000000
+  },
+  {
+   "text": "一下",
+   "offset": 88000000,
+   "duration": 3500000
+  },
+  {
+   "text": "那边",
+   "offset": 92625000,
+   "duration": 4000000
+  },
+  {
+   "text": "也",
+   "offset": 96750000,
+   "duration": 1625000
+  },
+  {
+   "text": "变",
+   "offset": 98375000,
+   "duration": 2125000
+  },
+  {
+   "text": "了",
+   "offset": 100500000,
+   "duration": 1750000
+  },
+  {
+   "text": "想",
+   "offset": 107875000,
+   "duration": 3500000
+  },
+  {
+   "text": "单独",
+   "offset": 111375000,
+   "duration": 3625000
+  },
+  {
+   "text": "做",
+   "offset": 115125000,
+   "duration": 1250000
+  },
+  {
+   "text": "实验",
+   "offset": 116500000,
+   "duration": 4000000
+  },
+  {
+   "text": "得",
+   "offset": 122000000,
+   "duration": 1750000
+  },
+  {
+   "text": "再",
+   "offset": 123875000,
+   "duration": 1875000
+  },
+  {
+   "text": "创建",
+   "offset": 125875000,
+   "duration": 4000000
+  },
+  {
+   "text": "一个",
+   "offset": 130000000,
+   "duration": 1750000
+  },
+  {
+   "text": "对象",
+   "offset": 131875000,
+   "duration": 4000000
+  }
+ ]
+}

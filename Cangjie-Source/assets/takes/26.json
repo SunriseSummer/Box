@@ -1,0 +1,207 @@
+{
+ "voice": "zh-CN-YunyangNeural",
+ "rate": 0,
+ "sha256": "1fe1767977c4c9e54b307960a3b32a7e5cc13530bd62324410443721da4c6b38",
+ "words": [
+  {
+   "text": "为什么",
+   "offset": 1000000,
+   "duration": 4250000
+  },
+  {
+   "text": "恰好",
+   "offset": 5500000,
+   "duration": 3625000
+  },
+  {
+   "text": "是",
+   "offset": 9125000,
+   "duration": 1250000
+  },
+  {
+   "text": "六",
+   "offset": 10500000,
+   "duration": 2000000
+  },
+  {
+   "text": "轮",
+   "offset": 12500000,
+   "duration": 3625000
+  },
+  {
+   "text": "把",
+   "offset": 21625000,
+   "duration": 2625000
+  },
+  {
+   "text": "每",
+   "offset": 24375000,
+   "duration": 1625000
+  },
+  {
+   "text": "一",
+   "offset": 26000000,
+   "duration": 1125000
+  },
+  {
+   "text": "轮",
+   "offset": 27125000,
+   "duration": 2000000
+  },
+  {
+   "text": "结束",
+   "offset": 29375000,
+   "duration": 3750000
+  },
+  {
+   "text": "时",
+   "offset": 33125000,
+   "duration": 1375000
+  },
+  {
+   "text": "的",
+   "offset": 34500000,
+   "duration": 875000
+  },
+  {
+   "text": "位置",
+   "offset": 35500000,
+   "duration": 2625000
+  },
+  {
+   "text": "记",
+   "offset": 38125000,
+   "duration": 1625000
+  },
+  {
+   "text": "下来",
+   "offset": 39875000,
+   "duration": 3625000
+  },
+  {
+   "text": "就",
+   "offset": 44750000,
+   "duration": 1875000
+  },
+  {
+   "text": "能",
+   "offset": 46625000,
+   "duration": 1375000
+  },
+  {
+   "text": "发现",
+   "offset": 48125000,
+   "duration": 3500000
+  },
+  {
+   "text": "规律",
+   "offset": 51750000,
+   "duration": 3625000
+  },
+  {
+   "text": "八",
+   "offset": 61000000,
+   "duration": 2125000
+  },
+  {
+   "text": "张",
+   "offset": 63125000,
+   "duration": 1875000
+  },
+  {
+   "text": "贴纸",
+   "offset": 65125000,
+   "duration": 3875000
+  },
+  {
+   "text": "每",
+   "offset": 69250000,
+   "duration": 2000000
+  },
+  {
+   "text": "两轮",
+   "offset": 71250000,
+   "duration": 3625000
+  },
+  {
+   "text": "归位",
+   "offset": 75000000,
+   "duration": 4125000
+  },
+  {
+   "text": "二十四",
+   "offset": 80500000,
+   "duration": 4625000
+  },
+  {
+   "text": "张",
+   "offset": 85125000,
+   "duration": 2625000
+  },
+  {
+   "text": "每",
+   "offset": 88000000,
+   "duration": 2375000
+  },
+  {
+   "text": "三轮",
+   "offset": 90375000,
+   "duration": 4250000
+  },
+  {
+   "text": "归位",
+   "offset": 94750000,
+   "duration": 3750000
+  },
+  {
+   "text": "其余",
+   "offset": 104250000,
+   "duration": 3500000
+  },
+  {
+   "text": "的",
+   "offset": 107750000,
+   "duration": 1750000
+  },
+  {
+   "text": "每",
+   "offset": 111000000,
+   "duration": 2125000
+  },
+  {
+   "text": "一",
+   "offset": 113125000,
+   "duration": 1125000
+  },
+  {
+   "text": "轮",
+   "offset": 114250000,
+   "duration": 1500000
+  },
+  {
+   "text": "结束",
+   "offset": 115875000,
+   "duration": 3125000
+  },
+  {
+   "text": "时",
+   "offset": 119000000,
+   "duration": 2750000
+  },
+  {
+   "text": "都",
+   "offset": 122500000,
+   "duration": 1625000
+  },
+  {
+   "text": "在",
+   "offset": 124125000,
+   "duration": 1375000
+  },
+  {
+   "text": "原位",
+   "offset": 125625000,
+   "duration": 4000000
+  }
+ ]
+}

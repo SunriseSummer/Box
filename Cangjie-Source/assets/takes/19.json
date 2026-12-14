@@ -1,0 +1,187 @@
+{
+ "voice": "zh-CN-YunyangNeural",
+ "rate": 0,
+ "sha256": "70fc0cbb2009d08d9337b337df2e4d6625c456bc10297a43dbb0e820740585de",
+ "words": [
+  {
+   "text": "现在",
+   "offset": 1000000,
+   "duration": 4125000
+  },
+  {
+   "text": "开头",
+   "offset": 6625000,
+   "duration": 4375000
+  },
+  {
+   "text": "那",
+   "offset": 11125000,
+   "duration": 1750000
+  },
+  {
+   "text": "四",
+   "offset": 12875000,
+   "duration": 2125000
+  },
+  {
+   "text": "步",
+   "offset": 15000000,
+   "duration": 2375000
+  },
+  {
+   "text": "一",
+   "offset": 18500000,
+   "duration": 2000000
+  },
+  {
+   "text": "行",
+   "offset": 20500000,
+   "duration": 2125000
+  },
+  {
+   "text": "代码",
+   "offset": 22750000,
+   "duration": 4125000
+  },
+  {
+   "text": "就",
+   "offset": 27125000,
+   "duration": 1125000
+  },
+  {
+   "text": "能",
+   "offset": 28250000,
+   "duration": 1000000
+  },
+  {
+   "text": "写完",
+   "offset": 29375000,
+   "duration": 4500000
+  },
+  {
+   "text": "先",
+   "offset": 39625000,
+   "duration": 2125000
+  },
+  {
+   "text": "看看",
+   "offset": 41750000,
+   "duration": 3875000
+  },
+  {
+   "text": "程序",
+   "offset": 45875000,
+   "duration": 3625000
+  },
+  {
+   "text": "打印",
+   "offset": 49625000,
+   "duration": 3875000
+  },
+  {
+   "text": "的",
+   "offset": 53500000,
+   "duration": 1625000
+  },
+  {
+   "text": "动作",
+   "offset": 55375000,
+   "duration": 2875000
+  },
+  {
+   "text": "顺序",
+   "offset": 58375000,
+   "duration": 4375000
+  },
+  {
+   "text": "两次",
+   "offset": 68500000,
+   "duration": 4250000
+  },
+  {
+   "text": "正面",
+   "offset": 72875000,
+   "duration": 3750000
+  },
+  {
+   "text": "两",
+   "offset": 77750000,
+   "duration": 3000000
+  },
+  {
+   "text": "次",
+   "offset": 80750000,
+   "duration": 1875000
+  },
+  {
+   "text": "右面",
+   "offset": 82750000,
+   "duration": 3875000
+  },
+  {
+   "text": "把",
+   "offset": 92375000,
+   "duration": 2375000
+  },
+  {
+   "text": "这",
+   "offset": 94875000,
+   "duration": 1250000
+  },
+  {
+   "text": "组",
+   "offset": 96125000,
+   "duration": 1500000
+  },
+  {
+   "text": "动作",
+   "offset": 97750000,
+   "duration": 3875000
+  },
+  {
+   "text": "交给",
+   "offset": 102500000,
+   "duration": 3375000
+  },
+  {
+   "text": "魔方",
+   "offset": 106125000,
+   "duration": 3250000
+  },
+  {
+   "text": "对象",
+   "offset": 109500000,
+   "duration": 4125000
+  },
+  {
+   "text": "它",
+   "offset": 115250000,
+   "duration": 1625000
+  },
+  {
+   "text": "才",
+   "offset": 117000000,
+   "duration": 1250000
+  },
+  {
+   "text": "会",
+   "offset": 118250000,
+   "duration": 2375000
+  },
+  {
+   "text": "真正",
+   "offset": 120875000,
+   "duration": 4375000
+  },
+  {
+   "text": "转",
+   "offset": 125375000,
+   "duration": 2000000
+  },
+  {
+   "text": "起来",
+   "offset": 127375000,
+   "duration": 3125000
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+numpy==2.3.5
+scipy==1.17.0
+soundfile==0.14.0
+pillow==13.0.0
+skia-python==144.1
+qrcode==8.2

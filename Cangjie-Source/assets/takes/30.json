@@ -1,0 +1,182 @@
+{
+ "voice": "zh-CN-YunyangNeural",
+ "rate": 0,
+ "sha256": "ae861ed61bcf7cd9c0fbe02da241c8f68b296d94545f7b1201ac0a4f889381cc",
+ "words": [
+  {
+   "text": "第一",
+   "offset": 1000000,
+   "duration": 2625000
+  },
+  {
+   "text": "组",
+   "offset": 3625000,
+   "duration": 2000000
+  },
+  {
+   "text": "六",
+   "offset": 5875000,
+   "duration": 1750000
+  },
+  {
+   "text": "轮",
+   "offset": 7625000,
+   "duration": 3250000
+  },
+  {
+   "text": "第二",
+   "offset": 16375000,
+   "duration": 3500000
+  },
+  {
+   "text": "组",
+   "offset": 19875000,
+   "duration": 3125000
+  },
+  {
+   "text": "竟然",
+   "offset": 24250000,
+   "duration": 3500000
+  },
+  {
+   "text": "要",
+   "offset": 27875000,
+   "duration": 2000000
+  },
+  {
+   "text": "一百零五",
+   "offset": 30125000,
+   "duration": 5875000
+  },
+  {
+   "text": "轮",
+   "offset": 36000000,
+   "duration": 3375000
+  },
+  {
+   "text": "每",
+   "offset": 45000000,
+   "duration": 2125000
+  },
+  {
+   "text": "轮",
+   "offset": 47125000,
+   "duration": 2125000
+  },
+  {
+   "text": "少",
+   "offset": 49500000,
+   "duration": 2125000
+  },
+  {
+   "text": "转",
+   "offset": 51750000,
+   "duration": 1250000
+  },
+  {
+   "text": "了",
+   "offset": 53000000,
+   "duration": 875000
+  },
+  {
+   "text": "两步",
+   "offset": 54000000,
+   "duration": 4500000
+  },
+  {
+   "text": "复原",
+   "offset": 59875000,
+   "duration": 4125000
+  },
+  {
+   "text": "反而",
+   "offset": 64250000,
+   "duration": 3125000
+  },
+  {
+   "text": "更",
+   "offset": 67500000,
+   "duration": 2000000
+  },
+  {
+   "text": "慢",
+   "offset": 69500000,
+   "duration": 2625000
+  },
+  {
+   "text": "现在",
+   "offset": 77750000,
+   "duration": 4500000
+  },
+  {
+   "text": "轮",
+   "offset": 82500000,
+   "duration": 1625000
+  },
+  {
+   "text": "到",
+   "offset": 84125000,
+   "duration": 1750000
+  },
+  {
+   "text": "你",
+   "offset": 86000000,
+   "duration": 1500000
+  },
+  {
+   "text": "了",
+   "offset": 87500000,
+   "duration": 1750000
+  },
+  {
+   "text": "如果",
+   "offset": 94875000,
+   "duration": 3875000
+  },
+  {
+   "text": "只",
+   "offset": 99000000,
+   "duration": 1625000
+  },
+  {
+   "text": "去掉",
+   "offset": 100625000,
+   "duration": 3125000
+  },
+  {
+   "text": "最后",
+   "offset": 104000000,
+   "duration": 3125000
+  },
+  {
+   "text": "一",
+   "offset": 107250000,
+   "duration": 1000000
+  },
+  {
+   "text": "步",
+   "offset": 108250000,
+   "duration": 2000000
+  },
+  {
+   "text": "结果",
+   "offset": 111625000,
+   "duration": 4250000
+  },
+  {
+   "text": "会",
+   "offset": 116125000,
+   "duration": 1250000
+  },
+  {
+   "text": "是",
+   "offset": 117375000,
+   "duration": 875000
+  },
+  {
+   "text": "多少",
+   "offset": 118375000,
+   "duration": 4625000
+  }
+ ]
+}

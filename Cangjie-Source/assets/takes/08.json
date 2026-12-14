@@ -1,0 +1,177 @@
+{
+ "voice": "zh-CN-YunyangNeural",
+ "rate": 0,
+ "sha256": "f5aa031d170052f1af77561fd5f7e6b9eb5985417cd4445e34f91431277469ec",
+ "words": [
+  {
+   "text": "这",
+   "offset": 1000000,
+   "duration": 2125000
+  },
+  {
+   "text": "段",
+   "offset": 3125000,
+   "duration": 1750000
+  },
+  {
+   "text": "计算",
+   "offset": 5000000,
+   "duration": 2500000
+  },
+  {
+   "text": "很",
+   "offset": 7625000,
+   "duration": 2000000
+  },
+  {
+   "text": "短",
+   "offset": 9625000,
+   "duration": 3250000
+  },
+  {
+   "text": "可以",
+   "offset": 14250000,
+   "duration": 2375000
+  },
+  {
+   "text": "写成",
+   "offset": 16750000,
+   "duration": 4500000
+  },
+  {
+   "text": "匿名",
+   "offset": 21500000,
+   "duration": 3000000
+  },
+  {
+   "text": "函数",
+   "offset": 24625000,
+   "duration": 4375000
+  },
+  {
+   "text": "箭头",
+   "offset": 34750000,
+   "duration": 4625000
+  },
+  {
+   "text": "左边",
+   "offset": 39500000,
+   "duration": 3375000
+  },
+  {
+   "text": "是",
+   "offset": 43125000,
+   "duration": 1000000
+  },
+  {
+   "text": "参数",
+   "offset": 44250000,
+   "duration": 5250000
+  },
+  {
+   "text": "右边",
+   "offset": 50750000,
+   "duration": 5000000
+  },
+  {
+   "text": "是",
+   "offset": 56000000,
+   "duration": 2000000
+  },
+  {
+   "text": "计算",
+   "offset": 58125000,
+   "duration": 3125000
+  },
+  {
+   "text": "结果",
+   "offset": 61375000,
+   "duration": 4250000
+  },
+  {
+   "text": "两",
+   "offset": 71375000,
+   "duration": 2250000
+  },
+  {
+   "text": "个",
+   "offset": 73625000,
+   "duration": 625000
+  },
+  {
+   "text": "坐标",
+   "offset": 74375000,
+   "duration": 3750000
+  },
+  {
+   "text": "一起",
+   "offset": 78375000,
+   "duration": 2875000
+  },
+  {
+   "text": "返回",
+   "offset": 81375000,
+   "duration": 5125000
+  },
+  {
+   "text": "组成",
+   "offset": 87750000,
+   "duration": 4750000
+  },
+  {
+   "text": "一个",
+   "offset": 92750000,
+   "duration": 2125000
+  },
+  {
+   "text": "元组",
+   "offset": 95000000,
+   "duration": 5000000
+  },
+  {
+   "text": "接收",
+   "offset": 105750000,
+   "duration": 3625000
+  },
+  {
+   "text": "的",
+   "offset": 109375000,
+   "duration": 750000
+  },
+  {
+   "text": "时候",
+   "offset": 110250000,
+   "duration": 3500000
+  },
+  {
+   "text": "直接",
+   "offset": 115125000,
+   "duration": 4000000
+  },
+  {
+   "text": "把",
+   "offset": 119250000,
+   "duration": 1500000
+  },
+  {
+   "text": "它",
+   "offset": 120750000,
+   "duration": 1875000
+  },
+  {
+   "text": "拆成",
+   "offset": 122750000,
+   "duration": 4250000
+  },
+  {
+   "text": "两个",
+   "offset": 127000000,
+   "duration": 3250000
+  },
+  {
+   "text": "变量",
+   "offset": 130375000,
+   "duration": 3875000
+  }
+ ]
+}
