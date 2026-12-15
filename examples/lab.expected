@@ -1,0 +1,17 @@
+One asynchronous execution:
+Request: primary
+Request: backup
+Some(v2)
+All paths:
+Some(v2)
+Some(v2)
+None
+Traversal complete
+Timeout risk:
+0.020000
+0.005000
+Isolated: v2, v2, v1
+Shared: v2, v2, v2
+Rejected: v1
+Accepted: v2
+All checks passed.
