@@ -1,23 +1,42 @@
 Addition:
 2
 12
-Skip conflicts: Mountain, Cat, -
-Cancel after direct save: Mountain, Sea, -
-Cancel in draft: Mountain, -, -
-Accept draft: Mountain, Sea, Cat
-All finished albums:
-Mountain, Cat, -
-Mountain, Sea, -
-Mountain, Sea, Cat
-Reversed batch:
-Mountain, Cat, -
-Mountain, Cat, Sea
-Plans keeping all photos (Sea first):
-1
-Minimum renames (Sea first, Cat first):
-2
-1
-Recommended: Cat first
+Same timeout, two outcomes:
+None
+Some(v2)
+Regression:
+Some(v2)
+None
+Replay:
+Need: primary
+Need: backup
+Done: Some(v2)
+One run:
+Request: primary
+Request: backup
+Some(v2)
+All paths:
+Some(v2)
+Some(v2)
+None
+Reachable paths:
+3
+Timeout risk:
+0.020000
+Isolated:
+v2
+v2
+v1
+Shared:
+v2
+v2
+v2
+Write ignored, still resumed:
+v2
+Validation:
+v1
+v2
+v1
 Preview:
 Ada
 Lin

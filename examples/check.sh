@@ -1,10 +1,5 @@
 #!/usr/bin/env bash
 set -euo pipefail
-if (( $# > 0 )) && [[ "$1" != --play || $# -gt 2 || ( $# -eq 2 && "${2:-}" != --cat-first ) ]]; then
-    echo 'Usage: bash check.sh [--play [--cat-first]]' >&2
-    exit 2
-fi
-if [[ -n "${STDX_SRC:-}" ]]; then STDX_SRC="$(cd "$STDX_SRC" && pwd)"; fi
 cd "$(dirname "$0")"
 command -v cjc >/dev/null || { echo 'First source the Cangjie 1.2.1 SDK envsetup.sh.' >&2; exit 1; }
 cjc -v
@@ -39,10 +34,6 @@ cjc --experimental --enable-eh -p "$root/stdlib" --output-type=staticlib \
     -o "$root/lib/libstdx.effect.a"
 cjc --experimental --enable-eh --import-path "$root/lib" -L "$root/lib" \
     -lstdx.effect "$base/EffectHandlerNative.cj" -o "$root/native"
-if (( $# > 0 )); then
-    "$root/native" "$@"
-    exit 0
-fi
 cjc "$base/EffectHandlerLab.cj" -o "$root/lab"
 for app in native lab; do
     echo "== $app =="
@@ -50,27 +41,18 @@ for app in native lab; do
     diff -u "$base/$app.expected" "$root/$app.actual"
 done
 
-# Compare every finished album for both input orders across implementations.
-sed -n '/^All finished albums:$/,/^Plans keeping all photos/p' \
-    "$root/native.actual" | sed '$d' > "$root/albums"
-sed '$d' "$root/lab.actual" > "$root/portable"
-diff -u "$root/portable" "$root/albums"
-echo 'All album outcomes match in both orders.'
-
-function expect_session() {
-    local input="$1" expected="$2"
-    shift 2
-    printf '%s' "$input" | timeout 10s "$root/native" --play "$@" > "$root/session"
-    if [[ "$(tail -n 1 "$root/session")" != "$expected" ]]; then
-        cat "$root/session" >&2
-        echo "Expected: $expected" >&2
-        exit 1
-    fi
-}
-expect_session $'save\nback\nskip\naccept\n' 'Accepted: Mountain, Cat, -'
-expect_session $'skip\nback\nsave\nsave\naccept\n' 'Accepted: Mountain, Sea, Cat'
-expect_session $'save\naccept\n' 'Accepted: Mountain, Cat, Sea' --cat-first
-expect_session $'save\ncancel\n' 'Cancelled. Original: Mountain, -, -'
-expect_session '' 'Cancelled. Original: Mountain, -, -'
-expect_session $'save\nsave\n' 'Cancelled. Original: Mountain, -, -'
-echo 'Interactive checks passed.'
+# Replace only the retry rule, then update its expected metrics.
+# The general-purpose probe, visit, drive, and risk functions are unchanged.
+sed -e '/^    return perform Fetch("backup")$/c\
+    let second = perform Fetch("backup")\
+    if (second.isSome()) { return second }\
+    return perform Fetch("mirror")' \
+    -e 's/countPaths(root) == 3/countPaths(root) == 4/' \
+    -e 's/0.019999/0.004999/g' -e 's/0.020001/0.005001/g' \
+    "$base/EffectHandlerNative.cj" > "$root/Mirror.cj"
+cjc --experimental --enable-eh --import-path "$root/lib" -L "$root/lib" \
+    -lstdx.effect "$root/Mirror.cj" -o "$root/mirror"
+echo '== mirror =='
+"$root/mirror" | tee "$root/mirror.actual"
+diff -u "$base/mirror.expected" "$root/mirror.actual"
+echo 'Outputs match the reference files.'

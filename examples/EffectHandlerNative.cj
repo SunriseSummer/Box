@@ -1,7 +1,8 @@
-// Cangjie 1.2.1, stdx.effect, --experimental --enable-eh.
-// File names are numeric: slot 1 means 01.jpg. All writes are in memory.
-import std.collection.ArrayList
-import std.env.getStdIn
+// EffectHandlerNative.cj
+// Tested with Cangjie 1.2.1 and stdx v1.2.1. Requires a compatible stdx
+// installation and the compiler switches --experimental --enable-eh.
+// No network or file access. All delivery and transport results are simulated.
+
 import stdx.effect.Command
 
 class Ask <: Command<Int64> {}
@@ -22,207 +23,231 @@ func resumeHere(): Int64 {
     }
 }
 
-class Exists <: Command<Bool> {
-    Exists(public let id: Int64) {}
+type Reply = Option<String>
+
+class Fetch <: Command<Reply> {
+    Fetch(public let host: String) {}
 }
 
-class Save <: Command<Unit> {
-    Save(public let id: Int64, public let photo: String) {}
+func download(): Reply {
+    let first = perform Fetch("primary")
+    if (first.isSome()) { return first }
+    return perform Fetch("backup")
 }
 
-class Conflict <: Command<Bool> {
-    Conflict(public let photo: String, public let dest: Int64) {}
-}
-
-func importOne(id: Int64, photo: String): Unit {
-    var dest = id
-    while (perform Exists(dest)) { dest++ }
-    if (dest != id) {
-        let keep = perform Conflict(photo, dest)
-        if (!keep) { return }
-    }
-    perform Save(dest, photo)
-}
-
-func importAll(catFirst!: Bool = false): Unit {
-    if (catFirst) {
-        importOne(2, "Cat")
-        importOne(1, "Sea")
-    } else {
-        importOne(1, "Sea")
-        importOne(2, "Cat")
-    }
-}
-
-// Three usable slots suffice for this fixed batch. Slot zero is unused.
-class Album {
-    private let slots = ["-", "Mountain", "-", "-"]
-
-    func exists(id: Int64): Bool { slots[id] != "-" }
-
-    func save(id: Int64, photo: String): Unit {
-        requireTrue(!exists(id))
-        slots[id] = photo
-    }
-
-    func snapshot(): Album {
-        let draft = Album()
-        for (i in 1..slots.size) { draft.slots[i] = slots[i] }
-        draft
-    }
-
-    func find(photo: String): Int64 {
-        for (id in 1..slots.size) {
-            if (slots[id] == photo) { return id }
-        }
-        0
-    }
-
-    func contents(): String {
-        slots[1] + ", " + slots[2] + ", " + slots[3]
-    }
-}
-
-// Unmatched Conflict requests pass out to the caller's handler.
-func withAlbum(album: Album, catFirst!: Bool = false): Unit {
+func simulate(up: String, run: () -> Unit): Unit {
     try {
-        importAll(catFirst: catFirst)
-    } handle (q: Exists) {
-        resume with album.exists(q.id)
-    } handle (w: Save) {
-        album.save(w.id, w.photo)
+        run()
+    } handle (q: Fetch) {
+        let r: Reply = if (q.host == up) {
+            Some("v2")
+        } else { None }
+        resume with r
+    }
+}
+
+class ReadCache <: Command<String> {}
+class WriteCache <: Command<Unit> {
+    WriteCache(public let data: String) {}
+}
+
+func load(): String {
+    match (download()) {
+        case Some(data) =>
+            perform WriteCache(data)
+            return data
+        case None => return perform ReadCache()
+    }
+}
+
+class Cache {
+    var data = "v1"
+}
+
+func withCache(run: () -> Unit): Unit {
+    let cache = Cache()
+    try {
+        run()
+    } handle (_: ReadCache) {
+        resume with cache.data
+    } handle (w: WriteCache) {
+        cache.data = w.data
         resume with ()
     }
 }
 
-func skipAll(album: Album): Bool {
-    try {
-        withAlbum(album)
-        true
-    } handle (_: Conflict) {
-        resume with false
+func eachPath(run: () -> Unit): Unit {
+    for (up in ["primary", "backup", "offline"]) {
+        simulate(up, run)
     }
 }
 
-func cancelOnCat(album: Album): Bool {
+// Both tests give the same primary timeout, but only one resumes.
+func stopOnTimeout(): Reply {
     try {
-        withAlbum(album)
-        true
-    } handle (q: Conflict) {
-        if (q.photo == "Cat") {
-            false
+        download()
+    } handle (q: Fetch) {
+        if (q.host == "primary") {
+            None
         } else {
-            resume with true
+            resume with Some("v2")
         }
     }
 }
 
-func keepAll(album: Album): Bool {
+func backupTest(run: () -> Reply): Reply {
     try {
-        withAlbum(album)
-        true
-    } handle (_: Conflict) {
-        resume with true
+        run()
+    } handle (q: Fetch) {
+        if (q.host == "primary") {
+            resume with None
+        } else {
+            resume with Some("v2")
+        }
     }
 }
 
-// Publish the draft only if the whole batch finished.
-func staged(original: Album, run: (Album) -> Bool): Album {
-    let draft = original.snapshot()
-    if (run(draft)) { return draft }
-    original
+func noRetry(): Reply {
+    return perform Fetch("primary")
 }
 
+// Replaying a fixed prefix does not require a multi-shot runtime.
 enum Step {
-    | Done(Album)
-    | Need(Conflict, (Bool) -> Step)
+    | Done(Reply)
+    | Need(String, (Reply) -> Step)
 }
 
 class Script {
     private var index: Int64 = 0
-    Script(private let answers: Array<Bool>) {}
+    Script(private let answers: Array<Reply>) {}
 
     func hasNext(): Bool { index < answers.size }
 
-    func next(): Bool {
-        let answer = answers[index]
+    func next(): Reply {
+        let r = answers[index]
         index++
-        answer
+        r
     }
 }
 
-func append(plan: Array<Bool>, answer: Bool): Array<Bool> {
-    Array<Bool>(plan.size + 1, { i =>
-        if (i < plan.size) { plan[i] } else { answer }
+// Allocate a new, independent array for each branch.
+func append(plan: Array<Reply>, r: Reply): Array<Reply> {
+    Array<Reply>(plan.size + 1, { i =>
+        if (i < plan.size) { plan[i] } else { r }
     })
 }
 
-// Each run has a new album and a new cursor over the previous answers.
-// The saved function replays a prefix. It never reuses a native continuation.
-func probe(plan: Array<Bool>, catFirst!: Bool = false): Step {
-    let draft = Album()
+func probe(plan: Array<Reply>): Step {
     let script = Script(plan)
     try {
-        withAlbum(draft, catFirst: catFirst)
-        requireTrue(!script.hasNext())
-        Done(draft)
-    } handle (q: Conflict) {
+        Done(download())
+    } handle (q: Fetch) {
         if (script.hasNext()) {
             resume with script.next()
         } else {
-            Need(q, { answer =>
-                probe(append(plan, answer), catFirst: catFirst)
-            })
+            Need(q.host, { r => probe(append(plan, r)) })
         }
+    }
+}
+
+func describe(step: Step): Unit {
+    match (step) {
+        case Done(r) =>
+            print("Done: ")
+            println(r)
+        case Need(host, _) => println("Need: " + host)
     }
 }
 
 func visit(step: Step): Unit {
     match (step) {
-        case Done(album) => println(album.contents())
+        case Done(r) => println(r)
         case Need(_, k) =>
-            visit(k(false))
-            visit(k(true))
+            visit(k(Some("v2")))
+            visit(k(None))
     }
 }
 
-// With two incoming files, any feasible plan renames at most two.
-let impossible: Int64 = 3
-
-func cost(album: Album): Int64 {
-    let sea = album.find("Sea")
-    let cat = album.find("Cat")
-    if (album.find("Mountain") == 0 || sea == 0 || cat == 0) {
-        return impossible
-    }
-    var changes: Int64 = 0
-    if (sea != 1) { changes++ }
-    if (cat != 2) { changes++ }
-    changes
+// A test event loop. A callback is saved, then completed explicitly.
+var waiting: Option<(Reply) -> Unit> = None
+var sentTo = ""
+var finished = false
+func fetchAsync(host: String, callback: (Reply) -> Unit): Unit {
+    requireTrue(waiting.isNone())
+    sentTo = host
+    waiting = Some(callback)
+    println("Request: " + host)
 }
 
-func countComplete(step: Step): Int64 {
+func drive(step: Step): Unit {
     match (step) {
-        case Done(album) => if (cost(album) < impossible) { 1 } else { 0 }
-        case Need(_, k) => countComplete(k(false)) + countComplete(k(true))
+        case Done(r) => show(r)
+        case Need(host, k) =>
+            fetchAsync(host) { reply =>
+                drive(k(reply))
+            }
     }
 }
 
-func lower(a: Int64, b: Int64): Int64 {
-    if (a < b) { a } else { b }
+func show(r: Reply): Unit {
+    finished = true
+    println(r)
 }
 
-func minCost(step: Step): Int64 {
+func complete(r: Reply) {
+    let callback = waiting.getOrThrow()
+    waiting = None
+    callback(r)
+}
+
+func timeoutRate(host: String): Float64 {
+    match (host) {
+        case "primary" => 0.10
+        case "backup" => 0.20
+        case "mirror" => 0.25
+        case _ => throw Exception("Unknown host")
+    }
+}
+
+func risk(step: Step): Float64 {
     match (step) {
-        case Done(album) => cost(album)
-        case Need(_, k) => lower(minCost(k(false)), minCost(k(true)))
+        case Done(r) => if (r.isNone()) { 1.0 } else { 0.0 }
+        case Need(host, k) =>
+            let p = timeoutRate(host)
+            (1.0 - p) * risk(k(Some("v2"))) + p * risk(k(None))
     }
 }
 
-func recommend(forward: Int64, backward: Int64): String {
-    if (lower(forward, backward) == impossible) { return "Neither" }
-    if (forward == backward) { return "Either" }
-    if (forward < backward) { "Sea first" } else { "Cat first" }
+func countPaths(step: Step): Int64 {
+    match (step) {
+        case Done(_) => 1
+        case Need(_, k) =>
+            countPaths(k(Some("v2"))) + countPaths(k(None))
+    }
+}
+
+func requireTrue(ok: Bool): Unit {
+    if (!ok) { throw Exception("Check failed") }
+}
+
+func ignoreWrite(old: String): String {
+    try { load() } handle (_: ReadCache) {
+        resume with old
+    } handle (_: WriteCache) {
+        resume with ()
+    }
+}
+
+func stage(old: String, valid: (String) -> Bool): String {
+    try { load() } handle (_: ReadCache) {
+        resume with old
+    } handle (w: WriteCache) {
+        if (valid(w.data)) {
+            resume with ()
+        } else {
+            old
+        }
+    }
 }
 
 // A preview must visit all recipients without claiming a delivery.
@@ -248,156 +273,63 @@ func previewAll(): Int64 {
     }
 }
 
-func requireTrue(ok: Bool): Unit {
-    if (!ok) { throw Exception("Check failed") }
-}
-
-func expectDone(step: Step, contents: String): Unit {
-    match (step) {
-        case Done(album) => requireTrue(album.contents() == contents)
-        case Need(_, _) => throw Exception("Unexpected question")
-    }
-}
-
-func checkBack(root: Step): Unit {
-    match (root) {
-        case Done(_) => throw Exception("Expected a question about Sea")
-        case Need(first, k) =>
-            requireTrue(first.photo == "Sea" && first.dest == 2)
-            match (k(true)) {
-                case Done(_) => throw Exception("Expected a question about Cat")
-                case Need(second, next) =>
-                    requireTrue(second.photo == "Cat" && second.dest == 3)
-                    expectDone(next(false), "Mountain, Sea, -")
-                    expectDone(next(true), "Mountain, Sea, Cat")
-                    // Go back, change the first answer, then revisit the old branch.
-                    expectDone(k(false), "Mountain, Cat, -")
-                    expectDone(next(true), "Mountain, Sea, Cat")
-            }
-    }
-}
-
-main(args: Array<String>) {
-    if (args.size > 0) { return play(args) }
+main() {
     println("Addition:")
     println(endHere())
     println(resumeHere())
-    requireTrue(endHere() == 2 && resumeHere() == 12)
-    let skipped = Album()
-    requireTrue(skipAll(skipped))
-    println("Skip conflicts: " + skipped.contents())
-    requireTrue(skipped.contents() == "Mountain, Cat, -")
+    println("Same timeout, two outcomes:")
+    println(stopOnTimeout())
+    println(backupTest(download))
+    requireTrue(stopOnTimeout().isNone())
+    requireTrue(backupTest(download) == Some("v2"))
 
-    let direct = Album()
-    requireTrue(!cancelOnCat(direct))
-    println("Cancel after direct save: " + direct.contents())
-    requireTrue(direct.contents() == "Mountain, Sea, -")
-
-    let original = Album()
-    let cancelled = staged(original, cancelOnCat)
-    println("Cancel in draft: " + cancelled.contents())
-    requireTrue(cancelled.contents() == "Mountain, -, -")
-    let accepted = staged(original, keepAll)
-    println("Accept draft: " + accepted.contents())
-    requireTrue(accepted.contents() == "Mountain, Sea, Cat")
-    requireTrue(original.contents() == "Mountain, -, -")
-
+    println("Regression:")
+    println(backupTest(download))
+    println(backupTest(noRetry))
+    requireTrue(backupTest(download) == Some("v2"))
+    requireTrue(backupTest(noRetry).isNone())
+    println("Replay:")
+    describe(probe([]))
+    describe(probe([None]))
+    describe(probe([None, Some("v2")]))
+    println("One run:")
     let root = probe([])
-    checkBack(root)
-    println("All finished albums:")
+    drive(root)
+    requireTrue(!finished && waiting.isSome() && sentTo == "primary")
+    complete(None)
+    requireTrue(!finished && waiting.isSome() && sentTo == "backup")
+    complete(Some("v2"))
+    requireTrue(finished && waiting.isNone())
+    println("All paths:")
     visit(root)
-
-    let reversed = probe([], catFirst: true)
-    println("Reversed batch:")
-    visit(reversed)
-    let count = countComplete(root)
-    println("Plans keeping all photos (Sea first):")
-    println(count)
-    requireTrue(count == 1)
-    requireTrue(countComplete(reversed) == 1)
-    expectDone(probe([false], catFirst: true), "Mountain, Cat, -")
-    expectDone(probe([true], catFirst: true), "Mountain, Cat, Sea")
-
-    let forward = minCost(root)
-    let backward = minCost(reversed)
-    println("Minimum renames (Sea first, Cat first):")
-    println(forward)
-    println(backward)
-    println("Recommended: " + recommend(forward, backward))
-    requireTrue(forward == 2 && backward == 1)
-    requireTrue(recommend(forward, backward) == "Cat first")
-    requireTrue(recommend(1, 1) == "Either")
-    requireTrue(recommend(impossible, impossible) == "Neither")
-    requireTrue(cost(skipped) == impossible && cost(direct) == impossible)
+    requireTrue(countPaths(root) == 3)
+    println("Reachable paths:")
+    println(countPaths(root))
+    println("Timeout risk:")
+    println(risk(root))
+    requireTrue(risk(root) > 0.019999 && risk(root) < 0.020001)
+    println("Isolated:")
+    eachPath { =>
+        withCache { => println(load()) }
+    }
+    println("Shared:")
+    withCache { =>
+        eachPath { => println(load()) }
+    }
+    println("Write ignored, still resumed:")
+    simulate("backup") { => println(ignoreWrite("v1")) }
+    println("Validation:")
+    let accept = { s: String => s == "v2" }
+    let reject = { _: String => false }
+    simulate("backup") { =>
+        println(stage("v1", reject))
+        println(stage("v1", accept))
+    }
+    simulate("offline") { => println(stage("v1", accept)) }
 
     println("Preview:")
     let sent = previewAll()
     println(sent)
     requireTrue(sent == 0)
-    let untouched = Album()
-    requireTrue(!cancelAll(untouched))
-    requireTrue(untouched.contents() == "Mountain, -, -")
     println("All checks passed.")
-}
-
-func cancelAll(album: Album): Bool {
-    try {
-        withAlbum(album)
-        true
-    } handle (_: Conflict) {
-        false
-    }
-}
-
-// Each saved Need is a question the user can revisit, not a native stack.
-func play(args: Array<String>): Unit {
-    let catFirst = args.size == 2 && args[1] == "--cat-first"
-    if (args[0] != "--play" || (args.size != 1 && !catFirst)) {
-        println("Usage: native --play [--cat-first]")
-        return
-    }
-    let order = if (catFirst) { "Cat, Sea" } else { "Sea, Cat" }
-    var live = Album()
-    println("In-memory album: 01.jpg = Mountain")
-    println("Incoming: 01.jpg = Sea, 02.jpg = Cat. Order: " + order)
-    println("Preview slots: 01.jpg, 02.jpg, 03.jpg. A dash means empty.")
-    let history = ArrayList<Step>()
-    var current = probe([], catFirst: catFirst)
-    while (true) {
-        match (current) {
-            case Need(q, _) =>
-                println("Name taken. Save ${q.photo} as 0${q.dest}.jpg? [save/skip/back/cancel]")
-            case Done(album) =>
-                println("Preview: " + album.contents() + " [accept/back/cancel]")
-        }
-        let action = (getStdIn().readln() ?? "cancel").trimAscii()
-        if (action == "cancel") {
-            println("Cancelled. Original: " + live.contents())
-            return
-        }
-        if (action == "back") {
-            if (history.isEmpty()) {
-                println("Already at the first question.")
-            } else {
-                current = history.remove(at: history.size - 1)
-            }
-            continue
-        }
-        match (current) {
-            case Need(_, k) =>
-                if (action == "save" || action == "skip") {
-                    history.add(current)
-                    current = k(action == "save")
-                } else {
-                    println("Choose save, skip, back or cancel.")
-                }
-            case Done(album) =>
-                if (action == "accept") {
-                    live = album
-                    println("Accepted: " + live.contents())
-                    return
-                }
-                println("Choose accept, back or cancel.")
-        }
-    }
 }
