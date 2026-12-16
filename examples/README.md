@@ -1,6 +1,6 @@
 # 仓颉效应处理器实验
 
-先读 `EffectHandlerNative.cj`。课件第 13 至 38 页的代码都能在这里找到。沿着 `main` 看，同一个 `download()` 先接受一次定向测试，再交给路径遍历和概率计算。最后两组实验把同样的思路用于配置校验和群发预览。
+课件第 13–45 页的主要示例见 [EffectHandlerNative.cj](./EffectHandlerNative.cj)。在 [main](./EffectHandlerNative.cj#L276-L335) 中可以找到每组实验的入口。先观察一次下载怎样从主站转到备站，再用同一个下载函数遍历路径、计算超时概率。缓存、配置校验和邮件预览三个实验展示了处理器怎样控制副作用。
 
 所有站点回答、异步通知、缓存和邮件发送都由本地程序模拟。实验不会访问业务服务器、写配置文件或发送邮件。
 
@@ -14,7 +14,7 @@ cjc -v
 bash check.sh
 ```
 
-脚本需要 Bash、curl、sha256sum 和 diff。它在临时目录中从[官方 stdx v1.2.1 源码](https://github.com/cangjielanguage/cangjie_stdx/tree/v1.2.1/src/stdx/effect)取得 effect、common 和 immediate 三个源文件，校验哈希并编译成静态库。仓颉原生效应示例使用 `--experimental --enable-eh`。脚本先运行原生效应实验和补充实验，再自动生成带镜像站的版本。三次输出分别与 `native.expected`、`lab.expected`、`mirror.expected` 逐行比对，最后删除临时目录。
+脚本需要 Bash、curl、sha256sum、diff 和 sed。它在临时目录中从[官方 stdx v1.2.1 源码](https://github.com/cangjielanguage/cangjie_stdx/tree/v1.2.1/src/stdx/effect)取得 effect、common 和 immediate 三个源文件，校验哈希并编译成静态库。仓颉原生效应示例使用 `--experimental --enable-eh`。脚本先运行原生效应实验和补充实验，再自动生成带镜像站的版本。三次输出分别与 `native.expected`、`lab.expected`、`mirror.expected` 逐行比对，最后删除临时目录。
 
 如已在本地取得上述版本的官方源码，可指定目录，跳过联网获取依赖。
 
@@ -24,26 +24,42 @@ STDX_SRC=/path/to/cangjie_stdx/src/stdx/effect bash check.sh
 
 ## 对照课件读代码
 
-| 页码 | 在 EffectHandlerNative.cj 中查找 | 如何读结果 |
+| 页码 | 阅读入口 | 观察重点 |
 | --- | --- | --- |
-| 13–14 | `endHere`、`resumeHere` | 直接用 2 结束，得到 2。把 2 交回请求点，剩下的加法会算出 12。 |
-| 15–20 | `download`、`stopOnTimeout`、`backupTest(download)` | 让主站超时。直接以 `None` 结束，下载就停了。用 `resume with None`，程序才能去备站取到 v2。 |
-| 21–24 | `Step`、`probe`、`Script`、`append` | 空清单表示还没回答。清单 `[None]` 表示主站已经超时。再加上备站的成功回答，才能从等待变为完成。 |
-| 25–26 | `drive`、`complete`、`visit` | 先用两次回调完成一条路径，再让每个请求分别成功和超时。三个终点依次输出 `Some(v2)`、`Some(v2)`、`None`。 |
-| 27 | `backupTest(noRetry)` | 刻意删除重试，遍历依然能走完错误程序里的每条路。拿“备站能提供 v2”这条独立要求去检查，才会发现实际得到的是 `None`。 |
-| 28–29 | `risk`、`countPaths`、`timeoutRate` | 轮到各站时，假设超时概率依次为 10%、20%、25%。增加镜像站，完整路径从 3 条变成 4 条，读旧缓存的概率从 2% 降到 0.5%。 |
-| 30–34 | `load`、`simulate`、`eachPath`、`withCache` | 第三轮断网。每轮新建缓存就读到 v1，三轮共享缓存就读到上轮写入的 v2。两种安排分别用来测试单次启动和连续启动。 |
-| 35–36 | `ignoreWrite`、`stage` | 只跳过写入，调用者仍会收到 v2。校验不通过时直接交回 v1，才能跳过返回新版的那行代码。 |
-| 37–38 | `Send`、`sendAll`、`previewAll` | 逐一列出 Ada、Lin、Kai。用 `resume with false` 表示这次没有发送，循环能继续，成功数仍为 0。 |
-| 39 | 静态效应类型 | `! {Console}` 和 `! {Console, Mail}` 是教学记号，仓颉 1.2.1 不使用这两种标注。 |
+| 1–12 | 效应与续延 | 找到请求点和处理器边界，判断恢复后还要执行哪些代码。 |
+| 13–14 | [Ask、endHere、resumeHere](./EffectHandlerNative.cj#L6-L24) | 直接用 2 结束，得到 2。把 2 交回请求点，余下的加法会算出 12。 |
+| 15–20 | [Fetch、download](./EffectHandlerNative.cj#L26-L36)、[stopOnTimeout、backupTest](./EffectHandlerNative.cj#L85-L108) | 主站超时。直接给出 `None` 会结束整个测试调用，`resume with None` 让下载函数继续请求备站。 |
+| 21–24 | [Step、Script、append、probe](./EffectHandlerNative.cj#L114-L151) | 用已知回答重放下载，遇到第一个尚无回答的请求就停下。 |
+| 25–26 | [describe](./EffectHandlerNative.cj#L153-L160)、[三次调用](./EffectHandlerNative.cj#L291-L294) | 依次传入空清单、一项回答、两项回答，观察主站请求、备站请求和最终结果。 |
+| 27–29 | [fetchAsync、drive、show、complete](./EffectHandlerNative.cj#L171-L201)、[requireTrue](./EffectHandlerNative.cj#L229-L231)、[调用与断言](./EffectHandlerNative.cj#L295-L302) | 每次 `complete` 触发一次回调。断言检查下一次请求发给谁，以及下载是否结束。 |
+| 30–31 | [visit](./EffectHandlerNative.cj#L162-L169)、[countPaths](./EffectHandlerNative.cj#L221-L227) | 三条路径依次输出 `Some(v2)`、`Some(v2)`、`None`。前两条路径取得相同版本，来源不同。 |
+| 32 | [noRetry](./EffectHandlerNative.cj#L110-L112)、[回归测试](./EffectHandlerNative.cj#L286-L290) | 删掉重试后仍能遍历全部现有路径。单独测试“仅备站可用时也要拿到 v2”，就能发现遗漏。 |
+| 33–35 | [timeoutRate、risk](./EffectHandlerNative.cj#L203-L219)、[check.sh](./check.sh) | 主站超时率为 10%，转到备站后仍超时的概率为 20%，两站都超时的概率为 2%。 |
+| 36–40 | [load、withCache](./EffectHandlerNative.cj#L49-L77)、[simulate](./EffectHandlerNative.cj#L38-L47)、[eachPath](./EffectHandlerNative.cj#L79-L83)、[两种嵌套顺序](./EffectHandlerNative.cj#L311-L318) | 固定三轮网络条件。第三轮断网时，每轮新建缓存读到 v1，三轮共享缓存读到 v2。 |
+| 41–43 | [ignoreWrite、stage](./EffectHandlerNative.cj#L233-L251)、[accept、reject](./EffectHandlerNative.cj#L319-L328) | 只跳过写入，`load` 仍会返回 v2。拒绝新版时直接返回 v1，才能跳过 `return data`。校验通过也没有实际写盘。 |
+| 44–45 | [Send、sendAll、previewAll](./EffectHandlerNative.cj#L253-L274) | `resume with false` 让循环继续，同时跳过计数。预览列出 Ada、Lin、Kai，发送数为 0。 |
+| 46 | 静态效应类型 | `! {Console}` 和 `! {Console, Mail}` 是教学伪代码，仓颉 1.2.1 不使用这两种标注。 |
+| 47 | 回顾 | 回到同一个请求点，比较直接结束、稍后继续和尝试不同回答会改变哪些结果。 |
 
-### 为什么能给同一次选择尝试不同的回答
+### 第 21–29 页怎样重放一次下载
 
-`probe` 每次都从头运行 `download()`。已知的回答由清单提供。遇到新请求时，处理器交回 `Need(host, k)`。这个 `k` 是一个普通函数。它把下一条回答追加到清单的副本里，再发起一次重放。每次运行中，仓颉原生续延至多恢复一次。
+`plan` 按请求发生的先后保存回答。每次调用 `probe(plan)`，都会新建一个从第一项开始读取的 `Script` 对象 `script`，再从头运行 `download()`。处理器遇到 `Fetch` 时，若清单还有回答，就用 `resume with script.next()` 交回下一项。若清单已经读完，就返回 `Need(host, k)`。下载正常结束时，`Done` 包住最终结果。
 
-同样的回答必须能重现同样的请求顺序。这里将遍历限制在只发出 `Fetch` 的下载函数内。若直接把含有真实写入的函数放进重放，前面的写入也可能重复。缓存实验改用内存状态，另行检验写入在哪些运行之间可见。
+| 本轮调用 | 本轮得到的 `Step` | 程序走到了哪里 |
+| --- | --- | --- |
+| `probe([])` | `Need("primary", k1)` | 尚无回答，等待主站。 |
+| `k1(None)` 等价于 `probe([None])` | `Need("backup", k2)` | 主站已经回答超时，程序转向备站。 |
+| `k2(Some("v2"))` 等价于 `probe([None, Some("v2")])` | `Done(Some("v2"))` | 两次请求都有回答，下载完成。 |
 
-脚本会在临时副本里给 `download` 增加镜像站，并更新路径数和概率的预期值。`probe`、`visit` 和 `risk` 保持原样。概率来自题设，不能当作线上可用性统计。
+表中用 `k1`、`k2` 区分两次拿到的普通函数。原生示例用 `describe` 打印三次 `probe` 的结果。各自的 `k` 用 `append` 把新回答加到清单副本末尾，再调用 `probe`。每份原生续延至多恢复一次。重新调用 `k1` 并交回成功值，程序会直接结束，根本不会请求备站。
+
+**为什么重跑没有重复发出网络请求？** `let root = probe([])` 取得第一个问题。`drive(root)` 只为尚无回答的 `Need` 调用 `fetchAsync`。实验里的 `fetchAsync` 只登记回调，`complete(None)` 先清空等待位置，再调用回调。重放时，处理器从清单里取出主站的超时回答，所以只为备站登记新回调。再调用 `complete(Some("v2"))`，`show` 就会显示最终结果。
+
+重放要求同样的回答能重现同样的请求顺序。若代码直接联网或写文件，重跑可能重复这些操作。本例只重放发出 `Fetch` 的 `download()`。包含缓存读写的 `load()` 另用 `simulate` 模拟下载、`withCache` 管理内存状态。
+
+### 第 33–35 页增加镜像站
+
+`check.sh` 在临时副本里改写 `download()`，让两站都超时的请求再试镜像站。`probe`、`visit` 和 `risk` 保持原样，完整路径从 3 条变成 4 条。假设到达镜像站后仍有 25% 的请求超时，读旧缓存的概率就从 2% 降到 0.5%。这些概率来自题设。
 
 ## 三个动手练习
 
